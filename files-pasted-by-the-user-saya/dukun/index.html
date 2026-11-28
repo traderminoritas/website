@@ -151,8 +151,8 @@ const drawCandles=seed=>{let r=rng(seed),y=180,h='';for(let i=0;i<8;i++){const o
 drawCandles(7);
 $('stars').innerHTML=[[40,60],[352,48],[30,250],[372,230],[90,20],[318,120],[60,330],[345,330],[200,14]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1.5+i%3}" style="animation-delay:${i*.35}s"/>`).join('');
 
-/* Tanggal Imlek 1939–2027 (bulan-tanggal), dihitung dari bulan baru astronomis dan dicocokkan dengan tabel Imlek */
-const IMLEK='0219,0208,0127,0215,0205,0125,0213,0202,0122,0210,0129,0217,0206,0127,0214,0203,0124,0212,0131,0218,0208,0128,0215,0205,0125,0213,0202,0121,0209,0130,0217,0206,0127,0215,0203,0123,0211,0131,0218,0207,0128,0216,0205,0125,0213,0202,0220,0209,0129,0217,0206,0127,0215,0204,0123,0210,0131,0219,0207,0128,0216,0205,0124,0212,0201,0122,0209,0129,0218,0207,0126,0214,0203,0123,0210,0131,0219,0208,0128,0216,0205,0125,0212,0201,0122,0210,0129,0217,0206'.split(',');
+/* Tanggal Imlek 1939–2040 (bulan-tanggal), dihitung dari bulan baru astronomis dan dicocokkan dengan tabel Imlek */
+const IMLEK='0219,0208,0127,0215,0205,0125,0213,0202,0122,0210,0129,0217,0206,0127,0214,0203,0124,0212,0131,0218,0208,0128,0215,0205,0125,0213,0202,0121,0209,0130,0217,0206,0127,0215,0203,0123,0211,0131,0218,0207,0128,0216,0205,0125,0213,0202,0220,0209,0129,0217,0206,0127,0215,0204,0123,0210,0131,0219,0207,0128,0216,0205,0124,0212,0201,0122,0209,0129,0218,0207,0126,0214,0203,0123,0210,0131,0219,0208,0128,0216,0205,0125,0212,0201,0122,0210,0129,0217,0206,0126,0213,0203,0123,0211,0131,0219,0208,0128,0215,0204,0124,0212'.split(',');
 
 /* WETON — neptu dan watak menurut primbon */
 const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],NH=[5,4,3,7,8,6,9];
@@ -251,12 +251,12 @@ function ramal(e){
  /* skor: diturunkan dari neptu, elemen, dan zodiak */
  const disBase={Logam:80,Tanah:74,Kayu:66,Air:56,Api:46}[s.e]+({Wage:6,Kliwon:4,Pahing:2,Pon:0,Legi:-4}[w.p])+(z[2]==='Tanah'?6:z[2]==='Api'?-6:0)+(gol==='A'?5:gol==='O'?-3:0);
  const skill=clamp(48+w.n*2.4+(z[2]==='Udara'||z[2]==='Air'?4:0));
- const hoki=clamp({sanhe:85,liuhe:90,sama:45,chong:35,hai:50,netral:65}[rel(s.i,7)]+(w.n%5)-2);
+ const now=new Date(),ys=shioOf(now),yN=SH[ys.i],yr=ys.y,ry=rel(s.i,ys.i);
+ const hoki=clamp({sanhe:85,liuhe:90,sama:45,chong:35,hai:50,netral:65}[ry]+(w.n%5)-2);
  const dis=clamp(disBase);
- /* kalender 2027 */
+ /* kalender bulanan: pola shio bulan berulang setiap tahun */
  const cal=BLN.map((b,m)=>{const r=rel(s.i,MBR[m]);const t=r==='sanhe'||r==='liuhe'?['c','Baik',r==='liuhe'?'Shio bulan ini pasangan serasimu: emosi stabil, cocok eksekusi rencana':'Shio bulan ini sahabatmu: disiplin terasa ringan']:r==='chong'?['r','Rawan','Shio bulan ini lawanmu: kurangi frekuensi, jangan maksa target']:r==='hai'?['r','Waspada','Shio bulan ini suka mengganggumu: rawan salah klik dan revenge trade']:r==='sama'?['n','Netral','Bulan shiomu sendiri: evaluasi diri dan rapikan jurnal']:['n','Netral','Jalani sesuai plan, fokus backtest'];return`<div class="m ${t[0]}"><strong>${b}: ${t[1]}</strong>${t[2]}</div>`}).join('');
- const r27=rel(s.i,7);
- const prog={sama:'2027 adalah tahun Kambing, tahun shiomu sendiri. Dalam tradisi Tionghoa, tahun shio sendiri justru dianggap tahun penuh ujian. Fokus pada bertahan: risiko kecil, target kecil, jurnal rapi.',sanhe:'2027 adalah tahun Kambing, dan Kambing termasuk “sahabat” shiomu. Tahun yang mendukung untuk naik level: jalankan sistem dengan konsisten.',liuhe:'2027 adalah tahun Kambing, pasangan paling serasi untuk shiomu. Tahun yang ramah: cocok memperbesar kapasitas pelan-pelan, tetap dengan risiko terukur.',chong:'2027 adalah tahun Kambing, lawan langsung shiomu, jadi ini tahun penuh guncangan. Jangan ambil keputusan besar seperti all-in atau menambah modal secara emosional.',hai:'2027 adalah tahun Kambing, shio yang “suka mengganggu” shiomu. Bukan musuh besar, tapi rawan gangguan kecil yang menumpuk. Rapikan aturan dan hindari sinyal dari orang lain.',netral:'2027 adalah tahun Kambing, yang tidak berteman maupun bermusuhan dengan shiomu. Hasilmu ditentukan kebiasaan: siapa yang disiplin, dia yang bertahan.'}[r27];
+ const prog={sama:`Tahun Imlek ${yr} adalah tahun ${yN}, tahun shiomu sendiri. Dalam tradisi Tionghoa, tahun shio sendiri justru dianggap tahun penuh ujian. Fokus pada bertahan: risiko kecil, target kecil, jurnal rapi.`,sanhe:`Tahun Imlek ${yr} adalah tahun ${yN}, “sahabat” shiomu. Tahun yang mendukung untuk naik level: jalankan sistem dengan konsisten.`,liuhe:`Tahun Imlek ${yr} adalah tahun ${yN}, pasangan paling serasi untuk shiomu. Tahun yang ramah: cocok memperbesar kapasitas pelan-pelan, tetap dengan risiko terukur.`,chong:`Tahun Imlek ${yr} adalah tahun ${yN}, lawan langsung shiomu, jadi ini tahun penuh guncangan. Jangan ambil keputusan besar seperti all-in atau menambah modal secara emosional.`,hai:`Tahun Imlek ${yr} adalah tahun ${yN}, shio yang “suka mengganggu” shiomu. Bukan musuh besar, tapi rawan gangguan kecil yang menumpuk. Rapikan aturan dan hindari sinyal dari orang lain.`,netral:`Tahun Imlek ${yr} adalah tahun ${yN}, yang tidak berteman maupun bermusuhan dengan shiomu. Hasilmu ditentukan kebiasaan: siapa yang disiplin, dia yang bertahan.`}[ry];
  const karir={Logam:'Jalan karirmu dibangun lewat sistem. Kamu cocok jadi trader yang punya aturan tertulis dan menjalankannya tanpa kompromi.',Air:'Kekuatanmu ada pada membaca suasana market. Karirmu melesat setelah intuisi itu kamu kunci dengan aturan yang jelas.',Kayu:'Kamu tipe yang tumbuh pelan tapi kokoh. Hasil besar datang dari bertahun-tahun konsisten, bukan satu trade.',Api:'Bakatmu besar dan cepat terlihat, tapi api juga bisa membakar akun. Karirmu bertahan lama kalau risiko per trade dijaga kecil.',Tanah:'Kamu bisa diandalkan, cocok jadi trader sekaligus mentor. Komunitas akan percaya karena kamu stabil.'}[s.e];
  let rom='';
  if($('pas').value){const d2=parse($('pas').value),w2=wetonOf(d2),s2=shioOf(d2),tot=w.n+w2.n,J=JODOH[tot%8],rs=rel(s.i,s2.i);
@@ -280,7 +280,7 @@ function ramal(e){
  <span class="tag">${w.h} ${w.p}</span><span class="tag">Shio ${sh} ${s.e}</span><span class="tag">${z[0]}</span>${gol?`<span class="tag">Gol. ${gol}</span>`:''}</div>
  <div class="act"><button class="ghost" id="ulang" type="button">Terawang orang lain</button></div></div>
  <div class="grid">
- <div class="rv card hero-card"><p class="k">Kata Mbah, kamu ini</p><p class="v">${sh} ${s.e}, ${w.h} ${w.p}</p><p>Kamu ${S[0]}, dengan elemen ${s.e} yang ${E[0]}. Gaya yang paling cocok: <strong>${S[1]}</strong>.</p><p>Khodam trading yang menempel padamu:</p><div class="seal">${kh}</div><p>${KHD[s.e]}</p>${bar('Skill',skill)}${bar('Hoki 2027',hoki)}${bar('Disiplin',dis)}</div>
+ <div class="rv card hero-card"><p class="k">Kata Mbah, kamu ini</p><p class="v">${sh} ${s.e}, ${w.h} ${w.p}</p><p>Kamu ${S[0]}, dengan elemen ${s.e} yang ${E[0]}. Gaya yang paling cocok: <strong>${S[1]}</strong>.</p><p>Khodam trading yang menempel padamu:</p><div class="seal">${kh}</div><p>${KHD[s.e]}</p>${bar('Skill',skill)}${bar('Hoki tahun ini',hoki)}${bar('Disiplin',dis)}</div>
  <div class="rv card"><p class="k">Kekuatanmu</p><ul>${kuat.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class="rv card"><p class="k">Kelemahanmu</p><ul>${lemah.map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <div class="rv card"><p class="k">Hati-hati terhadap</p><ul>${awas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -293,7 +293,7 @@ function ramal(e){
  <div class="rv card tarot"><p class="k">Tarot hari ini</p><button class="flip" type="button" aria-label="Buka kartu tarot hari ini"><span class="inner"><span class="face back">Kartu hari ini<small>Ketuk untuk membuka</small></span><span class="face front"><span><b>${tc[0]}</b>${tc[1]}</span></span></span></button><p style="margin-top:12px">${tc[2]}</p><p class="legend">Kartu berganti setiap hari.</p></div>
  <div class="rv card"><p class="k">Romansa trading</p>${rom}</div>
  <div class="rv card"><p class="k">Prognosis karir</p><p>${karir}</p><p>${prog}</p><p><strong>Saran Mbah:</strong> ${saran}.</p></div>
- <div class="rv card big" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><p class="k">Kalender nasib 2027</p><p class="legend">Tiap bulan punya shio. Bulan yang shionya sahabatmu jadi bulan baik, yang shionya lawanmu jadi bulan rawan. Ini soal mood dan disiplinmu, bukan arah market.</p><div class="cal">${cal}</div></div>
+ <div class="rv card big" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><p class="k">Kalender nasib bulanan</p><p class="legend">Tiap bulan punya shio. Bulan yang shionya sahabatmu jadi bulan baik, yang shionya lawanmu jadi bulan rawan. Polanya berulang setiap tahun. Ini soal mood dan disiplinmu, bukan arah market.</p><div class="cal">${cal}</div></div>
  </div>`;
  const h=$('hasil'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;drawCandles(seed);
  const fl=h.querySelector('.flip');fl.onclick=()=>fl.classList.toggle('open');
