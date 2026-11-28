@@ -87,7 +87,7 @@ button.ghost{background:transparent;border:2px solid var(--teal);color:var(--ink
 .legend{font-size:14px;color:var(--mut);margin:0 0 12px}
 .disc{font-size:14px;color:var(--mut);max-width:70ch}
 .act{display:flex;flex-wrap:wrap;gap:10px}
-.dt{position:relative;display:block}.dt input{width:100%;display:block;-webkit-appearance:none;appearance:none;text-align:left}.dt input::-webkit-date-and-time-value{text-align:left}.dt .ph{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#ffffff80;pointer-events:none;font-size:16px}.dt.has .ph{display:none}
+.dt{position:relative;display:block}.dt input{color-scheme:dark;width:100%;display:block;-webkit-appearance:none;appearance:none;text-align:left}.dt input::-webkit-date-and-time-value{text-align:left}.dt .ph{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#ffffff80;pointer-events:none;font-size:16px}.dt.has .ph{display:none}.dt:not(.has) input:not(:focus),.dt:not(.has) input:not(:focus)::-webkit-datetime-edit{color:transparent}.dt input:focus+.ph{display:none}
 .clr{background:none;color:#e3cfe8;font:600 14px inherit;min-height:36px;justify-self:start;padding:0;text-decoration:underline}
 .src{font-size:14px;color:var(--mut);margin-top:14px}.src li{margin-bottom:4px}
 .note{font-size:13px;color:#cdb6d3;margin:8px 0 0}
@@ -122,7 +122,7 @@ button.ghost{background:transparent;border:2px solid var(--teal);color:var(--ink
 <label>Nama panggilan<input id="nama" maxlength="30" placeholder="contoh: Budi Scalper" autocomplete="nickname"></label>
 <div class="row">
 <label>Tanggal lahir<span class="dt"><input id="tgl" type="date" required min="1940-01-01" max="2026-12-31"><span class="ph">Pilih tanggal</span></span></label>
-<label>Golongan darah<select id="gol"><option value="">Nggak tahu</option><option>A</option><option>B</option><option>AB</option><option>O</option></select></label>
+<label>Golongan darah<select id="gol" style="color-scheme:dark"><option value="">Nggak tahu</option><option>A</option><option>B</option><option>AB</option><option>O</option></select></label>
 </div>
 <label>Tanggal lahir pasangan (opsional, untuk romansa)<span class="dt"><input id="pas" type="date" min="1940-01-01" max="2026-12-31"><span class="ph">Pilih tanggal</span></span></label>
 <button type="button" class="clr" id="clrp">Kosongkan tanggal pasangan</button>
