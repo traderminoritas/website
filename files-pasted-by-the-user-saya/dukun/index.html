@@ -1,1 +1,312 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dukun Mbah TM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: dukun pasar yang jenaka, roasting tapi sayang trader
+   IDEA: kitab primbon kuno yang isinya ternyata buku catatan trading
+   PICTURE: bola kristal berisi candlestick, dikelilingi 12 shio
+   COLOUR and TYPE: plum malam, teal batik, kunyit; Yeseva One + Plus Jakarta Sans
+   LAYOUT: judul + bola kristal + form di layar pertama, hasil jadi kartu-kartu primbon */
+:root{color-scheme:light dark;--bg:light-dark(#f6eef7,#1c0b21);--ink:light-dark(#24102a,#f6eaf7);--plum:#3d1645;--teal:#1f7a72;--kun:#f2b61f;--card:light-dark(#fff,#2a1231);--line:light-dark(#e2cfe6,#4a2552);--mut:light-dark(#6d5873,#c8b2cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.hero{background:var(--plum);color:#f6eaf7}
+.wrap{max-width:1240px;margin:auto}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+h1{font:400 clamp(36px,6vw,58px)/1.05 "Yeseva One",serif;margin:0 0 12px;text-wrap:balance}
+h2{font:400 32px/1.1 "Yeseva One",serif;margin:0 0 6px;text-wrap:balance}
+h3{font:800 17px/1.3 inherit;margin:0 0 8px}
+.lead{font-size:17px;max-width:48ch;color:#e3cfe8;margin:0 0 18px}
+.hero{background:radial-gradient(120% 90% at 80% 20%,#5a2266 0%,var(--plum) 55%,#2a0d31 100%);color:#f6eaf7}
+.bubble{display:inline-block;background:#f6eaf7;color:#3d1645;font-weight:800;border-radius:18px 18px 18px 4px;padding:8px 16px;margin:0 0 14px}
+.chips{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid #f2b61f88;color:#f8dc8c;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:14px;background:var(--kun);color:#2a1231;font-weight:800;font-size:17px;text-decoration:none}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.formband{background:var(--plum);color:#f6eaf7;padding-top:8px}
+.narrow{max-width:640px}.sub{color:#e3cfe8;margin:0 0 16px}
+h1{font-size:clamp(40px,7vw,68px)}
+form{display:grid;gap:14px;background:#ffffff12;border:1px solid #ffffff2a;border-radius:18px;padding:20px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid #ffffff40;background:#1c0b21;color:#fff}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--kun);outline-offset:2px}
+button{font:800 17px inherit;min-height:50px;border:0;border-radius:12px;background:var(--kun);color:#2a1231;cursor:pointer}
+button.ghost{background:transparent;border:2px solid var(--teal);color:var(--ink);font-size:15px;min-height:44px;padding:0 18px}
+.fig{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.fig svg{width:100%;height:100%}
+@media(prefers-reduced-motion:no-preference){.orb{animation:pulse 4s ease-in-out infinite}#stars circle{animation:tw 3s ease-in-out infinite}.loading .orb{animation-duration:.6s}}
+@keyframes pulse{50%{opacity:.75}}@keyframes tw{50%{opacity:.2}}
+#hasil{color-scheme:dark;display:none;background:radial-gradient(90% 60% at 50% 0%,#4a1a55 0%,#1c0b21 60%);color:#f6eaf7;--card:#2a1231;--line:#4a2552;--mut:#c8b2cd;--ink:#f6eaf7}#hasil.on{display:block}
+#hasil h2{font-size:clamp(34px,7vw,52px);background:linear-gradient(90deg,#f2b61f,#fff3c4,#f2b61f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{position:relative;overflow:hidden}
+.card::before,.card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid #f2b61f99;pointer-events:none}
+.card::before{top:8px;left:8px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}.card::after{bottom:8px;right:8px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.card .k{color:#f2b61f;font-weight:800;letter-spacing:.02em}
+.hero-card{grid-column:1/-1;background:linear-gradient(150deg,#1f7a72 0%,#155c56 55%,#3d1645 130%)!important;border:2px solid #f2b61f!important;box-shadow:0 0 0 6px #f2b61f22,0 20px 50px #0008;padding:26px!important}
+.hero-card .v{font-size:clamp(28px,5vw,40px)}
+.seal{display:inline-block;margin:6px 0 4px;padding:8px 14px;border:2px dashed #f2b61f;border-radius:12px;background:#0003;font-weight:800;color:#fff3c4;transform:rotate(-1.5deg)}
+.bar b{width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s}.in .bar b{width:var(--w)}
+.rv{opacity:0;transform:translateY(28px) scale(.98)}.rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.tarot{perspective:900px}
+.flip{all:unset;display:block;width:100%;cursor:pointer;border-radius:16px}.flip:focus-visible{outline:3px solid #f2b61f;outline-offset:3px}
+.inner{display:grid;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}.flip.open .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;min-height:210px;display:grid;place-items:center;text-align:center;padding:18px}
+.back{background:repeating-linear-gradient(45deg,#3d1645 0 10px,#4a1d55 10px 20px);border:2px solid #f2b61f;color:#f2b61f;font:400 22px/1.2 "Yeseva One",serif}
+.back small{display:block;font:600 14px "Plus Jakarta Sans",sans-serif;color:#f8dc8c;margin-top:8px}
+.front{transform:rotateY(180deg);background:linear-gradient(160deg,#fff3c4,#f2b61f);color:#2a1231}
+.front b{display:block;font:400 24px/1.15 "Yeseva One",serif;margin-bottom:8px}
+.m{opacity:0;transform:scale(.9)}.in .m{opacity:1;transform:none;transition:all .5s ease}
+#trance{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:radial-gradient(circle,#4a1a55 0%,#12060f 75%);color:#f6eaf7;text-align:center;padding:24px}
+#trance.on{display:grid}
+#trance .ball{width:170px;height:170px;border-radius:50%;margin:0 auto 26px;background:radial-gradient(circle at 35% 30%,#7fd6cc,#1f7a72 55%,#0d3330);box-shadow:0 0 60px 10px #f2b61f66}
+#trance p{font:400 24px/1.3 "Yeseva One",serif;margin:0;min-height:2.6em}
+@media(prefers-reduced-motion:no-preference){#hasil h2{animation:shine 4s linear infinite}#trance .ball{animation:glow 1s ease-in-out infinite alternate}#trance p{animation:fade .6s ease}.seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1s both}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.m{opacity:1;transform:none}.bar b{transition:none}.inner{transition:none}}
+@keyframes shine{to{background-position:-200% 0}}@keyframes glow{to{transform:scale(1.08);box-shadow:0 0 110px 30px #f2b61f88}}@keyframes fade{from{opacity:0;transform:translateY(8px)}}@keyframes stamp{from{transform:scale(2.4) rotate(-12deg);opacity:0}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-bottom:24px}
+.tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;margin:0 6px 6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card.big{grid-column:1/-1;background:var(--teal);color:#fff;border:0}
 
+.k{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 4px}
+.v{font:400 24px/1.15 "Yeseva One",serif;margin:0 0 10px}
+.card p{margin:0 0 8px}.card ul{margin:0;padding-left:18px}.card li{margin-bottom:4px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;background:var(--kun)}
+.bar span:last-child{text-align:right;font-weight:800}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.m{border-radius:12px;padding:10px 12px;font-size:14px;border:1px solid var(--line)}
+.m strong{display:block;font-size:15px}
+.m.c{background:light-dark(#dff3ef,#163f3b)}.m.r{background:light-dark(#fbe3e3,#4a1d22)}.m.n{background:light-dark(#fbf3dc,#3b321a)}
+.legend{font-size:14px;color:var(--mut);margin:0 0 12px}
+.disc{font-size:14px;color:var(--mut);max-width:70ch}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+.dt{position:relative;display:block}.dt input{color-scheme:dark;width:100%;display:block;-webkit-appearance:none;appearance:none;text-align:left}.dt input::-webkit-date-and-time-value{text-align:left}.dt .ph{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#ffffff80;pointer-events:none;font-size:16px}.dt.has .ph{display:none}.dt:not(.has) input:not(:focus),.dt:not(.has) input:not(:focus)::-webkit-datetime-edit{color:transparent}.dt input:focus+.ph{display:none}
+.clr{background:none;color:#e3cfe8;font:600 14px inherit;min-height:36px;justify-self:start;padding:0;text-decoration:underline}
+.src{font-size:14px;color:var(--mut);margin-top:14px}.src li{margin-bottom:4px}
+.note{font-size:13px;color:#cdb6d3;margin:8px 0 0}
+@media(max-width:600px){.top{grid-template-columns:1fr}.fig{max-width:300px;order:-1}.row{grid-template-columns:1fr}}
+</style></head><body>
+<section class="band hero"><div class="wrap top">
+<div>
+<p class="bubble">Sini, Mbah terawang nasib tradingmu…</p>
+<h1>Dukun Mbah TM</h1>
+<p class="lead">Cukup tanggal lahir. Mbah membaca weton, shio, zodiak, golongan darah, BaZi, numerologi, sampai tarot, lalu membongkar karakter tradingmu: kekuatan, kelemahan, khodam, dan nasib karirmu di market.</p>
+<ul class="chips"><li>Weton</li><li>Shio</li><li>Zodiak</li><li>Golongan darah</li><li>Khodam</li><li>BaZi</li><li>Numerologi</li><li>Tarot</li></ul>
+<a class="cta" href="#mulai">Terawang aku, Mbah</a>
+</div>
+<div class="fig" id="fig"><svg viewBox="0 0 400 400" aria-label="Bola kristal berisi candlestick">
+<defs><radialGradient id="g" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#7fd6cc"/><stop offset=".55" stop-color="#1f7a72"/><stop offset="1" stop-color="#0d3330"/></radialGradient>
+<radialGradient id="h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f2b61f" stop-opacity=".45"/><stop offset="1" stop-color="#f2b61f" stop-opacity="0"/></radialGradient></defs>
+<circle cx="200" cy="190" r="185" fill="url(#h)" class="orb"/><g id="stars" fill="#f6eaf7"></g>
+<ellipse cx="200" cy="340" rx="110" ry="22" fill="#00000055"/>
+<path d="M118 330h164l-22-38H140z" fill="#8a5a2b"/><path d="M118 330h164v14H118z" fill="#5e3b1a"/>
+<circle cx="200" cy="180" r="118" fill="url(#g)"/>
+<g id="candles"></g>
+<ellipse cx="160" cy="125" rx="38" ry="20" fill="#fff" opacity=".22" transform="rotate(-30 160 125)"/>
+<circle cx="200" cy="180" r="118" fill="none" stroke="#f2b61f" stroke-width="3"/>
+<g fill="#f2b61f" stroke="#3d1645" stroke-width="4" paint-order="stroke" stroke-linejoin="round" font-family="Yeseva One,serif" font-size="15" text-anchor="middle" dominant-baseline="middle" id="ring"></g>
+</svg></div>
+</div></section>
+
+<section class="band formband" id="mulai"><div class="wrap narrow">
+<h2>Serahkan tanggal lahirmu</h2>
+<p class="sub">Mbah tidak minta mahar. Cukup isi ini.</p>
+<form id="f">
+<label>Nama panggilan<input id="nama" maxlength="30" placeholder="contoh: Budi Scalper" autocomplete="nickname"></label>
+<div class="row">
+<label>Tanggal lahir<span class="dt"><input id="tgl" type="date" required min="1940-01-01" max="2026-12-31"><span class="ph">Pilih tanggal</span></span></label>
+<label>Golongan darah<select id="gol" style="color-scheme:dark"><option value="">Nggak tahu</option><option>A</option><option>B</option><option>AB</option><option>O</option></select></label>
+</div>
+<label>Tanggal lahir pasangan (opsional, untuk romansa)<span class="dt"><input id="pas" type="date" min="1940-01-01" max="2026-12-31"><span class="ph">Pilih tanggal</span></span></label>
+<button type="button" class="clr" id="clrp">Kosongkan tanggal pasangan</button>
+<button type="submit">Mulai terawang</button>
+<p class="note">Hiburan semata. Mbah tidak pernah kasih sinyal buy atau sell.</p>
+</form>
+</div></section>
+
+<div id="trance" role="status" aria-live="polite"><div><div class="ball"></div><p id="tt">Membakar kemenyan…</p></div></div>
+<section class="band" id="hasil" aria-live="polite"><div class="wrap" id="out"></div></section>
+
+<section class="band"><div class="wrap"><p class="disc">Dukun Mbah TM dari Trader Minoritas adalah hiburan. Hasilnya dibuat dari rumus tanggal lahir, bukan analisa market, dan tidak pernah menyuruh buy atau sell. Yang benar-benar menentukan hasil akunmu adalah money management dan strategi yang tepat, diikuti dengan psikologi yang sehat.</p></div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SH=['Tikus','Kerbau','Macan','Kelinci','Naga','Ular','Kuda','Kambing','Monyet','Ayam','Anjing','Babi'];
+$('ring').innerHTML=SH.map(s=>`<text>${s}</text>`).join('');
+const lbl=[...$('ring').children];
+const place=off=>lbl.forEach((t,i)=>{const a=i/12*Math.PI*2-Math.PI/2+off;t.setAttribute('x',(200+168*Math.cos(a)).toFixed(1));t.setAttribute('y',(190+168*Math.sin(a)).toFixed(1))});
+place(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now();const tick=now=>{place((now-t0)/60000*Math.PI*2);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const drawCandles=seed=>{let r=rng(seed),y=180,h='';for(let i=0;i<8;i++){const o=y,c=y+(r()-.5)*44,hi=Math.min(o,c)-r()*14,lo=Math.max(o,c)+r()*14,x=124+i*21,up=c<o;h+=`<line x1="${x+6}" x2="${x+6}" y1="${hi}" y2="${lo}" stroke="#fff" stroke-width="2"/><rect x="${x}" y="${Math.min(o,c)}" width="12" height="${Math.max(3,Math.abs(c-o))}" rx="2" fill="${up?'#f2b61f':'#ff7a8a'}"/>`;y=Math.max(130,Math.min(230,c))}$('candles').innerHTML=h};
+drawCandles(7);
+$('stars').innerHTML=[[40,60],[352,48],[30,250],[372,230],[90,20],[318,120],[60,330],[345,330],[200,14]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1.5+i%3}" style="animation-delay:${i*.35}s"/>`).join('');
+
+/* Tanggal Imlek 1939–2040 (bulan-tanggal), dihitung dari bulan baru astronomis dan dicocokkan dengan tabel Imlek */
+const IMLEK='0219,0208,0127,0215,0205,0125,0213,0202,0122,0210,0129,0217,0206,0127,0214,0203,0124,0212,0131,0218,0208,0128,0215,0205,0125,0213,0202,0121,0209,0130,0217,0206,0127,0215,0203,0123,0211,0131,0218,0207,0128,0216,0205,0125,0213,0202,0220,0209,0129,0217,0206,0127,0215,0204,0123,0210,0131,0219,0207,0128,0216,0205,0124,0212,0201,0122,0209,0129,0218,0207,0126,0214,0203,0123,0210,0131,0219,0208,0128,0216,0205,0125,0212,0201,0122,0210,0129,0217,0206,0126,0213,0203,0123,0211,0131,0219,0208,0128,0215,0204,0124,0212'.split(',');
+
+/* WETON — neptu dan watak menurut primbon */
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],NH=[5,4,3,7,8,6,9];
+const PAS=['Legi','Pahing','Pon','Wage','Kliwon'],NP=[5,9,7,4,8];
+const WH={ /* Kitab Primbon Jawa Serbaguna, R. Gunasasmita */
+Minggu:['menonjol, berwibawa, dan penuh kasih sayang','Cocok memimpin komunitas atau jadi mentor trading.','Gengsi: susah mengakui posisi salah di depan orang lain.'],
+Senin:['berhati tulus, cakap, adil, dan bicara lugas','Jujur pada jurnal, berani mencatat kesalahan sendiri.','Terlalu lugas: kecewa berat kalau market terasa “tidak adil”.'],
+Selasa:['cenderung boros, tertutup, dan mudah bosan','Mandiri, tidak gampang ikut-ikutan grup.','Mudah bosan: rawan ganti strategi dan overtrade saat market sepi.'],
+Rabu:['berani ambil risiko, tegas, berprinsip, ucapan sejalan dengan tindakan','Konsisten menjalankan trading plan yang sudah dibuat.','Berani risiko bisa kebablasan jadi lot kegedean.'],
+Kamis:['mudah emosi dan temperamental, tapi senang dihargai','Bersemangat dan cepat bergerak saat peluang muncul.','Temperamen: paling rawan revenge trade setelah loss.'],
+Jumat:['pendengar yang baik, tulus, sayang keluarga, mudah bergaul','Mau mendengar masukan dan belajar dari trader lain.','Terlalu mendengarkan: gampang terbawa sinyal dan opini orang.'],
+Sabtu:['pekerja keras, pandai cari jalan keluar, cekatan, tangguh','Tahan banting melewati drawdown dan cepat menemukan solusi.','Kerja keras jadi kerja berlebihan: lupa istirahat dari layar.']};
+const WP={ /* Primbon Pawukon Bayi Lahir, Depdikbud */
+Legi:['mudah percaya dan bisa tertipu, tapi pengalaman pahit membuatnya waspada','Belajar cepat dari pengalaman pahit.','Mudah percaya: hati-hati dengan skema “profit pasti” dan sinyal berbayar.'],
+Pahing:['suka merenung, bertanggung jawab, adaptif, dan kompetitif, kadang boros','Tahan berlama-lama menganalisa dan adaptif terhadap kondisi market.','Kompetitif: suka adu profit, ujung-ujungnya maksa entry.'],
+Pon:['komunikatif, disegani, berwawasan luas, dan mudah merasa cukup','Wawasan luas, cocok membaca gambaran besar dan berita.','Gampang puas: sering ambil profit terlalu cepat.'],
+Wage:['tekun dan berkomitmen, tidak rakus, tapi kadang ceroboh dan mudah marah','Tidak rakus: target realistis dan sabar.','Ceroboh: salah lot, salah pair, lupa pasang SL.'],
+Kliwon:['setia dan berkemauan keras, sulit didekati, membalas sesuai perlakuan','Setia pada sistem dan berkemauan keras.','Keras kepala: membalas market dengan dendam, alias revenge trade.']};
+const JODOH=[ /* jumlah neptu berdua dibagi 8 */
+['Pesthi','rukun dan tenteram sampai tua','Kalian cocok jadi partner trading jangka panjang: satu jaga emosi, satu jaga disiplin.'],
+['Pegat','rawan masalah ekonomi','Jangan pakai uang dapur untuk trading. Pisahkan rekening trading dari tabungan bersama.'],
+['Ratu','dihormati dan harmonis','Pasanganmu bisa jadi risk manager terbaik. Dengarkan kalau dia bilang “sudah, tutup laptopnya.”'],
+['Jodoh','memang cocok dan saling menerima','Dia menerima kamu apa adanya, termasuk saat floating. Jangan disalahgunakan.'],
+['Topo','sulit di awal, bahagia di akhir','Awal-awal dia bingung lihat kamu begadang depan chart. Bertahanlah, hasil datang belakangan.'],
+['Tinari','mudah rezeki dan beruntung','Kombinasi rezeki. Tetap pakai risk management, rezeki jangan dihabiskan di satu posisi.'],
+['Padu','sering bertengkar kecil','Sumber ribut: notifikasi trading di meja makan. Buat jam bebas chart.'],
+['Sujanan','rawan pertengkaran dan perselingkuhan','“Selingkuhan”-mu mungkin chart jam 2 pagi. Bagi waktu dengan adil.']];
+
+/* SHIO */
+const ELM=['Logam','Logam','Air','Air','Kayu','Kayu','Api','Api','Tanah','Tanah'];
+const SHIO={
+Tikus:['cerdas, cerdik, cepat menangkap peluang','Scalping atau intraday','Overtrade karena melihat peluang di mana-mana'],
+Kerbau:['tekun, sabar, dan bisa diandalkan','Position trading atau swing','Keras kepala menahan posisi yang sudah salah'],
+Macan:['berani, kompetitif, percaya diri','Intraday breakout','Lot kegedean karena gengsi'],
+Kelinci:['lembut, hati-hati, dan diplomatis','Swing dengan risiko kecil','Terlalu takut sampai tidak berani entry di setup bagus'],
+Naga:['ambisius, karismatik, penuh energi','Swing mengikuti tren besar','Merasa lebih pintar dari market'],
+Ular:['bijak, analitis, intuitif','Swing berbasis analisa','Overanalisa sampai peluang lewat'],
+Kuda:['energik, bebas, dan cepat bertindak','Scalping','Gampang kena fakeout karena terburu-buru'],
+Kambing:['lembut, kalem, artistik','Swing santai','Ragu-ragu dan mudah ikut opini orang'],
+Monyet:['cerdik, lincah, kreatif','Intraday','Ganti strategi terlalu sering'],
+Ayam:['teliti, disiplin, perfeksionis','Intraday terencana','Kesal berlebihan kalau entry meleset sedikit'],
+Anjing:['setia, jujur, dan bertanggung jawab','Swing dengan satu sistem','Setia juga pada posisi yang salah'],
+Babi:['optimis, murah hati, menikmati hidup','Position trading','Terlalu optimis, SL dianggap opsional']};
+const ELW={Logam:['kuat, teratur, rasional, dan disiplin','bisa kaku dan dingin terhadap peluang baru'],Air:['intuitif, sensitif, dan pandai membaca suasana','gampang terbawa perasaan market'],Kayu:['sabar, pengertian, dan berpikir jangka panjang','bisa terlalu lama menunggu'],Api:['berani, penuh gairah, dan suka petualangan','cepat panas dan impulsif'],Tanah:['stabil, praktis, dan bisa diandalkan','terlalu nyaman di zona aman']};
+const TRINE=[[0,4,8],[1,5,9],[2,6,10],[3,7,11]],HARM={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6},HAI={0:7,7:0,1:6,6:1,2:5,5:2,3:4,4:3,8:11,11:8,9:10,10:9};
+const rel=(a,b)=>a===b?'sama':TRINE.some(t=>t.includes(a)&&t.includes(b))?'sanhe':HARM[a]===b?'liuhe':(a+6)%12===b?'chong':HAI[a]===b?'hai':'netral';
+
+/* ZODIAK */
+const ZOD=[['Capricorn',[1,19],'Tanah','ambisius, disiplin, dan sabar','Moving Average 200'],['Aquarius',[2,18],'Udara','mandiri, unik, dan visioner','Ichimoku'],['Pisces',[3,20],'Air','intuitif, empatik, dan imajinatif','Volume Profile'],['Aries',[4,19],'Api','berani, cepat, dan kompetitif','Momentum'],['Taurus',[5,20],'Tanah','teguh, sabar, dan praktis','Support kuat'],['Gemini',[6,20],'Udara','lincah, penasaran, dan mudah beradaptasi','Dua Moving Average'],['Cancer',[7,22],'Air','protektif, perasa, dan hati-hati','Bollinger Bands'],['Leo',[8,22],'Api','percaya diri, karismatik, dan suka tampil','Trendline'],['Virgo',[9,22],'Tanah','teliti, analitis, dan perfeksionis','Fibonacci'],['Libra',[10,22],'Udara','mencari keseimbangan dan suka menimbang','RSI'],['Scorpio',[11,21],'Air','intens, misterius, dan tajam membaca situasi','Divergence'],['Sagitarius',[12,21],'Api','optimis, suka petualangan, dan bebas','ATR'],['Capricorn',[12,31],'Tanah','ambisius, disiplin, dan sabar','Moving Average 200']];
+const ZEL={Api:'Elemen Api: semangat entry tinggi, perlu rem.',Tanah:'Elemen Tanah: realistis, nyaman dengan sistem yang terbukti.',Udara:'Elemen Udara: banyak ide, rawan ganti-ganti strategi.',Air:'Elemen Air: intuisi kuat, tapi emosi ikut naik-turun bersama harga.'};
+
+/* GOLONGAN DARAH — kepercayaan populer Jepang */
+const GOL={A:['Perencana teliti','Serius, teliti, dan perfeksionis. Trading plan-mu rapi, tapi kamu gampang cemas kalau market tidak sesuai rencana.'],B:['Bebas dan bersemangat','Penuh gairah dan berjiwa bebas. Berani coba setup baru, asal jangan lupa jurnal dan aturan risiko.'],AB:['Rasional dua sisi','Rasional sekaligus sulit ditebak. Kadang tenang seperti swing trader, kadang liar seperti scalper.'],O:['Pemimpin percaya diri','Percaya diri dan ambisius. Mentalmu kuat, tapi hati-hati: lot jumbo, doa jumbo.']};
+
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+/* ===== Aliran tambahan ===== */
+const JD=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+2440587.5;
+const sunLon=jd=>{const T=(jd-2451545)/36525,M=(357.52911+35999.05029*T)*Math.PI/180;return((280.46646+36000.76983*T+(1.914602-0.004817*T)*Math.sin(M)+0.019993*Math.sin(2*M))%360+360)%360};
+/* NUMEROLOGI */
+const NUM={1:['Pemimpin mandiri','Berani mengambil keputusan sendiri, tidak suka ikut sinyal orang.','Ego tinggi saat posisi salah.'],2:['Diplomat','Sabar, peka, cocok trading berpasangan atau komunitas.','Ragu-ragu mengeksekusi.'],3:['Kreatif ekspresif','Komunikatif, cocok jadi streamer atau edukator trading.','Gampang terdistraksi.'],4:['Pembangun sistem','Disiplin dan sistematis, cocok dengan trading plan tertulis.','Kaku saat market berubah.'],5:['Petualang bebas','Suka volatilitas dan hal baru.','Overtrade dan ganti strategi.'],6:['Pengayom','Bertanggung jawab, peduli pada keamanan modal.','Terlalu memikirkan kata orang.'],7:['Analis pemikir','Analitis dan introspektif, suka riset mendalam.','Overanalisa.'],8:['Pengejar kemakmuran','Ambisius dan berorientasi hasil, berbakat mengelola uang.','Terlalu fokus pada uang, lupa proses.'],9:['Idealis','Murah hati dan berpandangan luas.','Terlalu idealis terhadap analisa sendiri.'],11:['Master intuisi','Intuisi tajam dan visioner.','Mudah cemas dan overthinking.'],22:['Master pembangun','Mampu membangun hal besar, seperti dana atau komunitas.','Beban target yang terlalu besar.']};
+const lifePath=d=>{let n=(''+d.getFullYear()+(d.getMonth()+1)+d.getDate()).split('').reduce((a,b)=>a+ +b,0);while(n>9&&n!==11&&n!==22)n=(''+n).split('').reduce((a,b)=>a+ +b,0);return n};
+/* BAZI — pilar hari; 1 Jan 2000 = 戊午 */
+const STEM=[['Jia','Kayu Yang','pohon besar','teguh, lurus, dan berjiwa pemimpin','Position trading, setia pada tren besar'],['Yi','Kayu Yin','tanaman merambat','luwes, adaptif, dan pandai mencari celah','Swing yang fleksibel'],['Bing','Api Yang','matahari','hangat, terbuka, dan penuh semangat','Intraday momentum'],['Ding','Api Yin','nyala lilin','fokus, teliti, dan intuitif','Intraday presisi di level kunci'],['Wu','Tanah Yang','gunung','stabil, bisa diandalkan, tapi keras kepala','Position trading yang sabar'],['Ji','Tanah Yin','tanah kebun','mengayomi, telaten, dan fleksibel','Swing dengan pengelolaan modal rapi'],['Geng','Logam Yang','kapak baja','tegas, berani, dan cepat memutuskan','Scalping atau breakout'],['Xin','Logam Yin','perhiasan','halus, perfeksionis, dan menjaga citra','Swing selektif, hanya setup terbaik'],['Ren','Air Yang','samudra','luas, bebas, dan berani menghadapi gelombang','Swing di market volatil'],['Gui','Air Yin','embun dan hujan','halus, cerdik, dan intuitif','Scalping atau intraday yang cermat']];
+const pillar=d=>((Math.round(JD(d)-2451544.5)+54)%60+60)%60;
+const monthShio=d=>{const L=sunLon(JD(d)+0.5);return(Math.floor(((L-315+360)%360)/30)+2)%12};
+/* TAROT — 22 kartu Major Arcana, arti tradisional diterjemahkan ke trading; satu kartu per hari */
+const TAROT=[['0 · The Fool','awal baru dan lompatan berani','Semangat pemula itu bagus, asal lompatnya pakai trading plan.'],['I · The Magician','kemampuan dan kemauan','Semua alat sudah kamu punya. Tinggal eksekusi dengan disiplin.'],['II · The High Priestess','intuisi dan hal tersembunyi','Dengarkan firasat, lalu verifikasi dengan data sebelum entry.'],['III · The Empress','kelimpahan dan pertumbuhan','Biarkan akun tumbuh pelan lewat konsistensi, bukan lewat lot jumbo.'],['IV · The Emperor','struktur dan aturan','Hari untuk patuh pada aturan yang kamu tulis sendiri.'],['V · The Hierophant','guru dan tradisi','Belajar dari mentor atau komunitas, jangan jalan sendirian.'],['VI · The Lovers','pilihan dan keselarasan','Pilih satu strategi dan setia padanya.'],['VII · The Chariot','tekad dan kendali','Menang bukan karena cepat, tapi karena bisa mengendalikan emosi.'],['VIII · Strength','keberanian yang lembut','Sabar lebih kuat dari nekat. Jinakkan FOMO-mu.'],['IX · The Hermit','introspeksi','Waktunya menyepi: buka jurnal dan evaluasi.'],['X · Wheel of Fortune','siklus dan perubahan','Market selalu berputar. Loss dan profit sama-sama sementara.'],['XI · Justice','sebab dan akibat','Setiap entry punya konsekuensi. Hitung risk-reward dengan adil.'],['XII · The Hanged Man','berhenti sejenak','Tidak entry juga keputusan. Lihat chart dari sudut pandang lain.'],['XIII · Death','akhir dan transformasi','Tutup kebiasaan lama yang bikin loss. Cut loss bukan kiamat.'],['XIV · Temperance','keseimbangan dan takaran','Lot secukupnya, risiko secukupnya.'],['XV · The Devil','keterikatan dan godaan','Waspada kecanduan layar dan trading rasa judi.'],['XVI · The Tower','kejutan yang meruntuhkan','Hal tak terduga bisa datang. Pastikan stop loss terpasang.'],['XVII · The Star','harapan dan pemulihan','Masa pemulihan dari drawdown. Pelan-pelan, jangan balas dendam.'],['XVIII · The Moon','ilusi dan ketidakpastian','Jangan percaya rumor dan sinyal yang terlalu indah.'],['XIX · The Sun','kejelasan dan keberhasilan','Hari yang terang. Nikmati, tetap rendah hati.'],['XX · Judgement','refleksi dan kebangkitan','Review semua trade minggu ini. Bangkit dengan versi lebih disiplin.'],['XXI · The World','penyelesaian','Target tercapai? Tarik sebagian profit dan rayakan.']];
+const MBR=[1,2,3,4,5,6,7,8,9,10,11,0]; /* shio bulan Tionghoa (bulan surya, mulai sekitar tgl 4–8): Jan Kerbau, Feb Macan, ... Des Tikus */
+const KH1=['Kucing Oren','Kerbau Bule','Macan Putih','Kancil','Naga Emas','Ular Sanca','Kuda Sembrani','Kambing Gunung','Monyet Ekor Panjang','Ayam Jago','Anjing Penjaga','Babi Hutan'];
+const KH2={Legi:'Penunggu Support',Pahing:'Pemburu Breakout',Pon:'Pengintai News',Wage:'Sabar Floating',Kliwon:'Penjaga Stop Loss'};
+const KHD={Logam:'Datang membawa disiplin besi: menegurmu tiap kali mau geser SL.',Air:'Membisikkan firasat sebelum market berbalik, tapi tetap minta konfirmasi.',Kayu:'Mengajarimu sabar menunggu setup sampai matang.',Api:'Membakar semangat entry. Jinakkan dengan aturan risiko.',Tanah:'Menjagamu tetap membumi dan tidak serakah.'};
+
+const shioOf=d=>{const y=d.getFullYear(),i=y-1939;let sy=y;if(i>=0&&i<IMLEK.length){const m=+IMLEK[i].slice(0,2),dd=+IMLEK[i].slice(2);if(d.getMonth()+1<m||(d.getMonth()+1===m&&d.getDate()<dd))sy=y-1}return{i:((sy-1900)%12+12)%12,y:sy,e:ELM[sy%10],yin:((sy-1900)%2)?'Yin':'Yang'}};
+const zodOf=d=>{const m=d.getMonth()+1,dd=d.getDate();return ZOD.find(z=>m<z[1][0]||(m===z[1][0]&&dd<=z[1][1]))};
+const wetonOf=d=>{const diff=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(1945,7,17))/864e5),p=((diff%5)+5)%5,day=d.getDay();return{h:HARI[day],p:PAS[p],n:NH[day]+NP[p]}};
+const parse=v=>{const[a,b,c]=v.split('-').map(Number);return new Date(a,b-1,c)};
+const bar=(l,v)=>`<div class="bar"><span>${l}</span><i><b style="--w:${v}%"></b></i><span class="cnt" data-n="${v}">0%</span></div>`;
+const clamp=v=>Math.max(20,Math.min(97,Math.round(v)));
+
+/* Tanggal kosong; saat diklik pertama kali, kalender dibuka di 1 Agustus 2025 */
+const sync=el=>el.parentNode.classList.toggle('has',!!el.value);
+['tgl','pas'].forEach(id=>{const el=$(id);let auto=false,touched=false;
+ const set=()=>{if(!el.value){el.value='2025-08-01';auto=true;touched=false;sync(el)}};
+ el.addEventListener('focus',set);el.addEventListener('pointerdown',set);
+ el.addEventListener('input',()=>{touched=true;sync(el)});el.addEventListener('change',()=>{touched=true;sync(el)});
+ el.addEventListener('blur',()=>{if(auto&&!touched){el.value=''}auto=false;sync(el)});sync(el)});
+$('clrp').onclick=()=>{$('pas').value='';sync($('pas'))};
+
+function ramal(e){
+ e.preventDefault();
+ if(!$('tgl').value)return;
+ const d=parse($('tgl').value),nama=$('nama').value.trim()||'Sang Trader',gol=$('gol').value;
+ const w=wetonOf(d),s=shioOf(d),sh=SH[s.i],S=SHIO[sh],z=zodOf(d),H=WH[w.h],P=WP[w.p],E=ELW[s.e];
+ const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+ const kh=`${KH1[s.i]} ${KH2[w.p]}`;
+ /* skor: diturunkan dari neptu, elemen, dan zodiak */
+ const disBase={Logam:80,Tanah:74,Kayu:66,Air:56,Api:46}[s.e]+({Wage:6,Kliwon:4,Pahing:2,Pon:0,Legi:-4}[w.p])+(z[2]==='Tanah'?6:z[2]==='Api'?-6:0)+(gol==='A'?5:gol==='O'?-3:0);
+ const skill=clamp(48+w.n*2.4+(z[2]==='Udara'||z[2]==='Air'?4:0));
+ const now=new Date(),ys=shioOf(now),yN=SH[ys.i],yr=ys.y,ry=rel(s.i,ys.i);
+ const hoki=clamp({sanhe:85,liuhe:90,sama:45,chong:35,hai:50,netral:65}[ry]+(w.n%5)-2);
+ const dis=clamp(disBase);
+ /* kalender bulanan: pola shio bulan berulang setiap tahun */
+ const cal=BLN.map((b,m)=>{const r=rel(s.i,MBR[m]);const t=r==='sanhe'||r==='liuhe'?['c','Baik',r==='liuhe'?'Shio bulan ini pasangan serasimu: emosi stabil, cocok eksekusi rencana':'Shio bulan ini sahabatmu: disiplin terasa ringan']:r==='chong'?['r','Rawan','Shio bulan ini lawanmu: kurangi frekuensi, jangan maksa target']:r==='hai'?['r','Waspada','Shio bulan ini suka mengganggumu: rawan salah klik dan revenge trade']:r==='sama'?['n','Netral','Bulan shiomu sendiri: evaluasi diri dan rapikan jurnal']:['n','Netral','Jalani sesuai plan, fokus backtest'];return`<div class="m ${t[0]}"><strong>${b}: ${t[1]}</strong>${t[2]}</div>`}).join('');
+ const prog={sama:`Tahun Imlek ${yr} adalah tahun ${yN}, tahun shiomu sendiri. Dalam tradisi Tionghoa, tahun shio sendiri justru dianggap tahun penuh ujian. Fokus pada bertahan: risiko kecil, target kecil, jurnal rapi.`,sanhe:`Tahun Imlek ${yr} adalah tahun ${yN}, “sahabat” shiomu. Tahun yang mendukung untuk naik level: jalankan sistem dengan konsisten.`,liuhe:`Tahun Imlek ${yr} adalah tahun ${yN}, pasangan paling serasi untuk shiomu. Tahun yang ramah: cocok memperbesar kapasitas pelan-pelan, tetap dengan risiko terukur.`,chong:`Tahun Imlek ${yr} adalah tahun ${yN}, lawan langsung shiomu, jadi ini tahun penuh guncangan. Jangan ambil keputusan besar seperti all-in atau menambah modal secara emosional.`,hai:`Tahun Imlek ${yr} adalah tahun ${yN}, shio yang “suka mengganggu” shiomu. Bukan musuh besar, tapi rawan gangguan kecil yang menumpuk. Rapikan aturan dan hindari sinyal dari orang lain.`,netral:`Tahun Imlek ${yr} adalah tahun ${yN}, yang tidak berteman maupun bermusuhan dengan shiomu. Hasilmu ditentukan kebiasaan: siapa yang disiplin, dia yang bertahan.`}[ry];
+ const karir={Logam:'Jalan karirmu dibangun lewat sistem. Kamu cocok jadi trader yang punya aturan tertulis dan menjalankannya tanpa kompromi.',Air:'Kekuatanmu ada pada membaca suasana market. Karirmu melesat setelah intuisi itu kamu kunci dengan aturan yang jelas.',Kayu:'Kamu tipe yang tumbuh pelan tapi kokoh. Hasil besar datang dari bertahun-tahun konsisten, bukan satu trade.',Api:'Bakatmu besar dan cepat terlihat, tapi api juga bisa membakar akun. Karirmu bertahan lama kalau risiko per trade dijaga kecil.',Tanah:'Kamu bisa diandalkan, cocok jadi trader sekaligus mentor. Komunitas akan percaya karena kamu stabil.'}[s.e];
+ let rom='';
+ if($('pas').value){const d2=parse($('pas').value),w2=wetonOf(d2),s2=shioOf(d2),tot=w.n+w2.n,J=JODOH[tot%8],rs=rel(s.i,s2.i);
+  const shr={sanhe:'Shio kalian bersahabat, saling mendukung.',liuhe:'Shio kalian pasangan paling serasi.',sama:'Shio kalian sama, saling paham tapi sama-sama keras.',chong:'Shio kalian saling berlawanan, butuh banyak kompromi.',hai:'Shio kalian suka saling mengganggu, rawan salah paham kecil.',netral:'Shio kalian tidak berteman maupun bermusuhan, jadi tergantung usaha kalian.'}[rs];
+  rom=`<p class="v">Weton: ${J[0]}</p><p>Neptu ${w.n} + ${w2.n} = ${tot}. Menurut primbon, ${J[0]} berarti ${J[1]}. ${J[2]}</p><p>Shio ${sh} dan Shio ${SH[s2.i]}: ${shr}</p>`;
+ }else{rom=`<p>Isi tanggal lahir pasangan untuk menghitung jodoh weton (jumlah neptu berdua) dan kecocokan shio.</p>`}
+
+ const today=new Date(),tc=TAROT[Math.floor(rng(seed+today.getFullYear()*372+today.getMonth()*31+today.getDate())()*22)];
+
+ const golC=gol?`<p class="v">Golongan ${gol}: ${GOL[gol][0]}</p><p>${GOL[gol][1]}</p>`:`<p>Kamu belum tahu golongan darahmu. Mbah TM menebak: golongan “Floating”, tipe yang selalu berharap harga balik.</p>`;
+ const clashSh=SH[(s.i+6)%12];
+ const BLNSH=['Kerbau (6 Jan–3 Feb)','Macan (4 Feb–5 Mar)','Kelinci (6 Mar–4 Apr)','Naga (5 Apr–5 Mei)','Ular (6 Mei–5 Jun)','Kuda (6 Jun–6 Jul)','Kambing (7 Jul–7 Agu)','Monyet (8 Agu–7 Sep)','Ayam (8 Sep–7 Okt)','Anjing (8 Okt–6 Nov)','Babi (7 Nov–6 Des)','Tikus (7 Des–5 Jan)'];
+ const cm=MBR.indexOf((s.i+6)%12);
+ const awas=[`Bulan ${BLN[cm]}. Dalam kalender Tionghoa tiap bulan punya shio. Bulan ${BLNSH[cm]} adalah lawan Shio ${sh}, jadi energimu gampang bentrok: kurangi frekuensi trading`,H[2],P[2]];
+ const kuat=[H[1],P[1],`Sifat Shio ${sh} (${S[0]}) dan elemen ${s.e} yang ${E[0]}`];
+ const lp=lifePath(d),N=NUM[lp],pl=pillar(d),ST=STEM[pl%10];
+ const lemah=[S[2],`Elemen ${s.e}: ${E[1]}`,`Angka ${lp}: ${N[2].toLowerCase()}`];
+ const saran={Logam:'Tetap fleksibel: evaluasi sistem tiap bulan',Air:'Tulis alasan entry sebelum klik, jangan cuma pakai feeling',Kayu:'Tentukan batas waktu menunggu setup',Api:'Risiko per trade maksimal 1%, tanpa pengecualian',Tanah:'Berani keluar dari zona nyaman dengan backtest strategi baru'}[s.e];
+ $('out').innerHTML=`
+ <div class="head"><div><p class="k">Hasil terawangan Mbah untuk</p><h2>${esc(nama)}</h2>
+ <span class="tag">${w.h} ${w.p}</span><span class="tag">Shio ${sh} ${s.e}</span><span class="tag">${z[0]}</span>${gol?`<span class="tag">Gol. ${gol}</span>`:''}</div>
+ <div class="act"><button class="ghost" id="ulang" type="button">Terawang orang lain</button></div></div>
+ <div class="grid">
+ <div class="rv card hero-card"><p class="k">Kata Mbah, kamu ini</p><p class="v">${sh} ${s.e}, ${w.h} ${w.p}</p><p>Kamu ${S[0]}, dengan elemen ${s.e} yang ${E[0]}. Gaya yang paling cocok: <strong>${S[1]}</strong>.</p><p>Khodam trading yang menempel padamu:</p><div class="seal">${kh}</div><p>${KHD[s.e]}</p>${bar('Skill',skill)}${bar('Hoki tahun ini',hoki)}${bar('Disiplin',dis)}</div>
+ <div class="rv card"><p class="k">Kekuatanmu</p><ul>${kuat.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="rv card"><p class="k">Kelemahanmu</p><ul>${lemah.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="rv card"><p class="k">Hati-hati terhadap</p><ul>${awas.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="rv card"><p class="k">Weton</p><p class="v">${w.h} ${w.p}, neptu ${w.n}</p><p>Watak ${w.h}: ${H[0]}. Watak ${w.p}: ${P[0]}.</p></div>
+ <div class="rv card"><p class="k">Shio</p><p class="v">${sh} ${s.e} · ${s.yin}</p><p>Sifat ${sh}: ${S[0]}. Kelemahan bawaan di market: ${S[2].toLowerCase()}.</p></div>
+ <div class="rv card"><p class="k">Zodiak</p><p class="v">${z[0]} · indikator ${z[4]}</p><p>Sifat ${z[0]}: ${z[3]}. ${ZEL[z[2]]}</p></div>
+ <div class="rv card"><p class="k">Golongan darah</p>${golC}</div>
+ <div class="rv card"><p class="k">BaZi · elemen pribadi</p><p class="v">${ST[1]}: ${ST[2]}</p><p>Kamu ${ST[3]}. Gaya yang selaras: ${ST[4]}.</p></div>
+ <div class="rv card"><p class="k">Numerologi</p><p class="v">Angka ${lp}: ${N[0]}</p><p>${N[1]} Kelemahan: ${N[2].toLowerCase()}</p></div>
+ <div class="rv card tarot"><p class="k">Tarot hari ini</p><button class="flip" type="button" aria-label="Buka kartu tarot hari ini"><span class="inner"><span class="face back">Kartu hari ini<small>Ketuk untuk membuka</small></span><span class="face front"><span><b>${tc[0]}</b>${tc[1]}</span></span></span></button><p style="margin-top:12px">${tc[2]}</p><p class="legend">Kartu berganti setiap hari.</p></div>
+ <div class="rv card"><p class="k">Romansa trading</p>${rom}</div>
+ <div class="rv card"><p class="k">Prognosis karir</p><p>${karir}</p><p>${prog}</p><p><strong>Saran Mbah:</strong> ${saran}.</p></div>
+ <div class="rv card big" style="background:var(--card);color:var(--ink);border:1px solid var(--line)"><p class="k">Kalender nasib bulanan</p><p class="legend">Tiap bulan punya shio. Bulan yang shionya sahabatmu jadi bulan baik, yang shionya lawanmu jadi bulan rawan. Polanya berulang setiap tahun. Ini soal mood dan disiplinmu, bukan arah market.</p><div class="cal">${cal}</div></div>
+ </div>`;
+ const h=$('hasil'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;drawCandles(seed);
+ const fl=h.querySelector('.flip');fl.onclick=()=>fl.classList.toggle('open');
+ const tr=$('trance'),lines=['Membakar kemenyan…','Menghitung neptu wetonmu…','Membuka kitab shio…','Membaca garis candle nasibmu…','Mengocok kartu tarot…'];
+ const show=()=>{tr.classList.remove('on');h.classList.add('on');h.scrollIntoView({behavior:'auto'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);
+   el.querySelectorAll('.cnt').forEach(c=>{const n=+c.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0-300)/1400);c.textContent=Math.round(n*Math.max(0,1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(f)};RM?c.textContent=n+'%':requestAnimationFrame(f)});
+   if(el.classList.contains('tarot')&&!RM)setTimeout(()=>fl.classList.add('open'),900)}}),{threshold:.15});
+  h.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i<2?i*.12:0)+'s';io.observe(el)})};
+ if(RM){show()}else{tr.classList.add('on');let k=0;$('tt').textContent=lines[0];const iv=setInterval(()=>{k++;if(k>=lines.length){clearInterval(iv);show();return}const p=$('tt');p.textContent=lines[k];p.style.animation='none';void p.offsetWidth;p.style.animation=''},560)}
+ $('ulang').onclick=()=>{$('nama').value='';$('tgl').value='';$('pas').value='';sync($('tgl'));sync($('pas'));$('mulai').scrollIntoView();$('tgl').focus()};
+}
+$('f').addEventListener('submit',ramal);
+}
+</script>
+</body></html>
