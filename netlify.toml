@@ -1,0 +1,8 @@
+# Static site: plain HTML/CSS/JS with no framework, package manager or build step.
+[build]
+  # The site's pages live in this folder and are published as-is.
+  publish = "files-pasted-by-the-user-saya"
+  # No build step is required.
+  command = ""
+  # Serverless function that proxies member login/session calls (/.netlify/functions/auth).
+  functions = "netlify/functions"
