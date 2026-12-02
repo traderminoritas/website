@@ -161,7 +161,8 @@ const vipVideos = [
   ['Ngosan (Ngobrol Santai) - 20 September 2026','36-ngosan'],
   ['Zoom Trader Minoritas - 18 Oktober 2026','37-zoom-trader-minoritas'],
   ['New Edge - Zoom Trader Minoritas 1 November 2026','38-new-edge'],
-  ['Peluncuran Tools Baru','39-peluncurantoolsbaru']
+  ['Peluncuran Tools Baru','39-peluncurantoolsbaru'],
+  ['Trader Minoritas - Ngosan 29 November 2026','ngosan29nov']
 ] .map(([title,id],i)=>({number:String(i+1).padStart(2,'0'),title,id}));
 vipVideos[0].thumb='https://raw.githubusercontent.com/traderminoritas/traderminoritas-assets/main/01-introduction-class.jpg';
 vipVideos[1].thumb='https://raw.githubusercontent.com/traderminoritas/traderminoritas-assets/main/02-forex-by-the-numbers.jpg';
@@ -202,7 +203,17 @@ vipVideos[35].thumb='https://raw.githubusercontent.com/traderminoritas/tradermin
 vipVideos[36].thumb='https://raw.githubusercontent.com/traderminoritas/traderminoritas-assets/main/37-ngosan.jpg';
 vipVideos[37].thumb='https://raw.githubusercontent.com/traderminoritas/traderminoritas-assets/main/38-new-edge.jpg';
 vipVideos[38].thumb='https://raw.githubusercontent.com/traderminoritas/traderminoritas-assets/main/39-peluncurantoolsbaru.jpg';
+vipVideos[39].thumb='./Modul%2040%20Ngosan_%20Ngobrol%20Santai.png';
 
+const vipVideoCount=vipVideos.length;
+const vipNavCount=document.querySelector('[data-page="learn"] i');
+const vipIntroDescription=document.querySelector('#learn .intro > p:last-child');
+const vipCountLabel=document.getElementById('videoCount');
+const quickVipCount=document.querySelector('.quick-links [data-jump="learn"] small');
+if(vipNavCount)vipNavCount.textContent=vipVideoCount;
+if(vipIntroDescription)vipIntroDescription.textContent=`${vipVideoCount} rekaman video untuk dipelajari kapan saja. Urutan mengikuti library VIP saat ini.`;
+if(vipCountLabel)vipCountLabel.textContent=`${vipVideoCount} VIDEO`;
+if(quickVipCount)quickVipCount.textContent=`${vipVideoCount} video`;
 
 const videoLibrary=document.getElementById('videoLibrary');
 const videoModal=document.getElementById('videoModal');
@@ -506,7 +517,8 @@ const overviewVideos = [
 ['Ngosan (Ngobrol Santai) - 20 September 2026','36-ngosan'],
 ['Zoom Trader Minoritas - 18 Oktober 2026','37-zoom-trader-minoritas'],
 ['New Edge - Zoom Trader Minoritas 1 November 2026','38-new-edge'],
-['New Edge - Zoom Trader Minoritas 1 November 2026','38-new-edge']
+['Peluncuran Tools Baru','39-peluncurantoolsbaru'],
+['Trader Minoritas - Ngosan 29 November 2026','ngosan29nov']
 ];
 
 
